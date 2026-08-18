@@ -11,7 +11,7 @@ public class EventMapper {
     public Event toEntity(EventRequest request) {
         Event event = new Event();
         event.setName(request.name());
-        event.setDescription((request.description()));
+        event.setDescription(request.description());
         event.setVenue(request.venue());
         event.setStartTime(request.startTime());
         event.setCapacity(request.capacity());
@@ -21,6 +21,6 @@ public class EventMapper {
     }
 
     public EventResponse toResponse(Event event) {
-        return new EventResponse(event.getId(), event.getName(), event.getDescription(), event.getVenue(), event.getStartTime(), event.getCapacity(), event.getPrice(),event.getCapacity());
+        return new EventResponse(event.getId(), event.getName(), event.getDescription(), event.getVenue(), event.getStartTime(), event.getCapacity(), event.getPrice(), event.getCapacity());
     }
 }
