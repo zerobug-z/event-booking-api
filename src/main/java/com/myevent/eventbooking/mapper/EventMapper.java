@@ -23,4 +23,15 @@ public class EventMapper {
     public EventResponse toResponse(Event event) {
         return new EventResponse(event.getId(), event.getName(), event.getDescription(), event.getVenue(), event.getStartTime(), event.getCapacity(), event.getPrice(), event.getCapacity());
     }
+
+    public Event applyUpdate(EventRequest request, Event event){
+        event.setName(request.name());
+        event.setDescription(request.description());
+        event.setVenue(request.venue());
+        event.setCapacity(request.capacity());
+        event.setStartTime(request.startTime());
+        event.setPrice(request.price());
+
+        return event;
+    }
 }
